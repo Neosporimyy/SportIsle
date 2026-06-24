@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Добро пожаловать в SportIsle</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #F3F4F6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 560px;
+      margin: 40px auto;
+      padding: 0 16px 40px;
+    }
+    /* ── Body card ── */
+    .body-card {
+      background: #ffffff;
+      border-radius: 0 0 16px 16px;
+      padding: 40px 40px 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    /* ── Greeting ── */
+    .greeting {
+      font-size: 16px;
+      color: #374151;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .greeting strong {
+      color: #111827;
+    }
+
+    /* ── Features ── */
+    .features-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9CA3AF;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .feature-text {
+      padding-top: 2px;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      color: #6B7280;
+      line-height: 1.55;
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid #F3F4F6;
+      text-align: center;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      color: #6B7280;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #2563eb;
+      color: #ffffff !important;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 10px;
+      text-decoration: none;
+      letter-spacing: -0.1px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 28px 0 0;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: #9CA3AF;
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 36px 24px 32px; }
+      .body-card { padding: 28px 24px 28px; }
+      .hero-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- Body -->
+  <div class="body-card">
+
+    <!-- Greeting -->
+    <p class="greeting">
+      Добро пожаловать,<strong>{{.Name}}</strong>! Вы успешно зарегистрировались на платформе для бронирования спортивных площадок
+      Рады видеть вас в SportIsle. Теперь вы можете находить
+      спортивные площадки рядом с вами, смотреть расписание
+      и бронировать время онлайн — быстро и без звонков.
+    </p>
+
+    <!-- Features -->
+    <div class="features-title">Что вас ждёт</div>
+
+    <div class="feature-item">
+      <div class="feature-text">
+        <div class="feature-title">Поиск на карте</div>
+        <div class="feature-desc">Найдите ближайшую площадку прямо на интерактивной карте — удобно и быстро</div>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-text">
+        <div class="feature-title">Онлайн-бронирование</div>
+        <div class="feature-desc">Выбирайте удобное время и бронируйте слоты в пару кликов без звонков и очередей</div>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-text">
+        <div class="feature-title">Отзывы и рейтинги</div>
+        <div class="feature-desc">Читайте честные отзывы и оставляйте свои после каждого посещения</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <p class="cta-text">Готовы найти свою площадку?</p>
+      <a href="http://localhost:3000" class="btn">Перейти на SportIsle</a>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p class="footer-copy">© 2026 SportIsle. Все права защищены.<br>Вы получили это письмо, так как зарегистрировались на платформе.</p>
+  </div>
+
+</div>
+</body>
+</html>

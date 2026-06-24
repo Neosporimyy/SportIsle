@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Бронирование создано — SportIsle</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-color: #F3F4F6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper    { max-width: 560px; margin: 40px auto; padding: 0 16px 40px; }
+    .body-card  { background: #fff; border-radius: 0 0 16px 16px; padding: 40px 40px 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .greeting   { font-size: 15px; color: #374151; line-height: 1.7; margin-bottom: 32px; padding-bottom: 32px; border-bottom: 1px solid #E5E7EB; }
+    .greeting strong { color: #111827; }
+    .section-label { font-size: 11px; font-weight: 700; color: #9CA3AF; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 12px; }
+    .cta-wrap   { padding-top: 32px; border-top: 1px solid #E5E7EB; text-align: center; }
+    .cta-text   { font-size: 14px; color: #6B7280; margin-bottom: 16px; }
+    .btn        { display: inline-block; padding: 14px 36px; background: #2563EB; color: #ffffff !important; font-size: 15px; font-weight: 600; border-radius: 10px; text-decoration: none; }
+    .footer     { text-align: center; padding: 28px 0 0; }
+    .footer-copy { font-size: 12px; color: #9CA3AF; line-height: 1.6; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="body-card">
+
+    <!-- Greeting -->
+    <p class="greeting">
+      Отлично! Ваше бронирование <strong>успешно создано</strong>
+      и зафиксировано в системе. Сохраните это письмо —
+      оно содержит всю информацию о вашем визите.
+    </p>
+
+    <!-- Booking number + status -->
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:10px; margin-bottom:24px;">
+      <tr>
+        <td style="padding:14px 20px;">
+          <div style="font-size:11px; font-weight:700; color:#3B82F6; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px;">Номер бронирования</div>
+          <div style="font-size:18px; font-weight:800; color:#1D4ED8; letter-spacing:2px;">{{.BookingNumber}}</div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- Venue -->
+    <div class="section-label">Площадка</div>
+    <div style="background:#F9FAFB; border:1.5px solid #E5E7EB; border-radius:10px; padding:16px 18px; margin-bottom:20px;">
+      <div style="font-size:16px; font-weight:700; color:#111827;">{{.VenueName}}</div>
+      <div style="font-size:12px; color:#9CA3AF; margin-top:4px;">Спортивная площадка · SportIsle</div>
+    </div>
+
+    <!-- Details -->
+    <div class="section-label">Детали</div>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F9FAFB; border:1.5px solid #E5E7EB; border-radius:10px; margin-bottom:10px;">
+      <tr>
+        <td style="padding:13px 18px; font-size:13px; color:#6B7280; font-weight:500;">Дата создания</td>
+        <td style="padding:13px 18px; font-size:14px; font-weight:700; color:#111827; text-align:right;">{{.CreatedAt}}</td>
+      </tr>
+    </table>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F9FAFB; border:1.5px solid #E5E7EB; border-radius:10px; margin-bottom:10px;">
+      <tr>
+        <td style="padding:13px 18px; font-size:13px; color:#6B7280; font-weight:500;">Начало</td>
+        <td style="padding:13px 18px; font-size:14px; font-weight:700; color:#111827; text-align:right;">{{.StartTime}}</td>
+      </tr>
+    </table>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F9FAFB; border:1.5px solid #E5E7EB; border-radius:10px; margin-bottom:10px;">
+      <tr>
+        <td style="padding:13px 18px; font-size:13px; color:#6B7280; font-weight:500;">Окончание</td>
+        <td style="padding:13px 18px; font-size:14px; font-weight:700; color:#111827; text-align:right;">{{.EnadTime}}</td>
+      </tr>
+    </table>
+
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#F9FAFB; border:1.5px solid #E5E7EB; border-radius:10px; margin-bottom:24px;">
+      <tr>
+        <td style="padding:13px 18px; font-size:13px; color:#6B7280; font-weight:500;">Участников</td>
+        <td style="padding:13px 18px; font-size:14px; font-weight:700; color:#111827; text-align:right;">{{.NumberOfParticipants}} чел.</td>
+      </tr>
+    </table>
+
+    <!-- Total -->
+    <table width="100%" cellpadding="0" cellspacing="0" style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:10px; margin-bottom:28px;">
+      <tr>
+        <td style="padding:16px 18px; font-size:14px; font-weight:600; color:#1D4ED8;">Итого к оплате</td>
+        <td style="padding:16px 18px; font-size:20px; font-weight:800; color:#1D4ED8; text-align:right;">{{.TotalPrice}}</td>
+      </tr>
+    </table>
+
+    <!-- Notice -->
+    <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:10px; padding:14px 16px; margin-bottom:32px;">
+      <div style="font-size:14px; font-weight:700; color:#78350F; margin-bottom:5px;">Приходите вовремя</div>
+      <div style="font-size:13px; color:#92400E; line-height:1.6;">Пожалуйста, прибудьте на площадку за 5–10 минут до начала. При необходимости отмены сделайте это заблаговременно через личный кабинет.</div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <p class="cta-text">Посмотрите все свои бронирования в личном кабинете</p>
+      <a href="http://localhost:3000/user" class="btn">Мои бронирования</a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p class="footer-copy">
+      © 2026 SportIsle. Все права защищены.<br>
+      Вы получили это письмо, так как создали бронирование на платформе.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Площадка не прошла модерацию — SportIsle</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #F3F4F6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 560px;
+      margin: 40px auto;
+      padding: 0 16px 40px;
+    }
+
+    /* ── Body card ── */
+    .body-card {
+      background: #ffffff;
+      border-radius: 0 0 16px 16px;
+      padding: 40px 40px 36px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    /* ── Greeting ── */
+    .greeting {
+      font-size: 15px;
+      color: #374151;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .greeting strong { color: #111827; }
+
+    /* ── Reason block ── */
+    .reason-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9CA3AF;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .reason-box {
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      border-left: 4px solid #B45309;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+    }
+
+    .reason-box p {
+      font-size: 15px;
+      color: #78350F;
+      line-height: 1.65;
+      font-weight: 500;
+    }
+
+    /* ── Info notice ── */
+    .notice {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 32px;
+    }
+
+    .notice-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .notice-text {
+      font-size: 13px;
+      color: #1E40AF;
+      line-height: 1.6;
+    }
+
+    .notice-text strong {
+      color: #1E3A8A;
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    /* ── Steps ── */
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #9CA3AF;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-top: 32px;
+      border-top: 1px solid #F3F4F6;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #B45309;
+    }
+
+    .step-text { padding-top: 2px; }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: #6B7280;
+      line-height: 1.5;
+    }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid #F3F4F6;
+      text-align: center;
+    }
+
+    .cta-text {
+      font-size: 14px;
+      color: #6B7280;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 36px;
+      background: #2563eb;
+      color: #ffffff !important;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+      border-radius: 10px;
+      text-decoration: none;
+      letter-spacing: -0.1px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 28px 0 0;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: #9CA3AF;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      .hero { padding: 36px 24px 32px; }
+      .body-card { padding: 28px 24px 28px; }
+      .hero-title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- Body -->
+  <div class="body-card">
+
+    <!-- Greeting -->
+    <p class="greeting">
+      Мы рассмотрели добавленную вами площадку и, к сожалению,
+      она <strong>не прошла модерацию</strong> на данном этапе.
+      Это не окончательный отказ — после исправления замечаний
+      вы сможете отправить объект на повторную проверку.
+    </p>
+
+    <!-- Reason -->
+    <div class="reason-label">Замечание администратора</div>
+    <div class="reason-box">
+      <p>{{.Reason}}</p>
+    </div>
+
+    <!-- Notice -->
+    <div class="notice">
+      <span class="notice-text">
+        <strong>Площадка сохранена в вашем кабинете</strong>
+        Объект не был удалён — вы можете отредактировать его
+        в любое время и отправить на повторную проверку.
+      </span>
+    </div>
+
+    <!-- Steps -->
+    <div class="section-title">Как исправить ситуацию</div>
+
+    <div class="step-item">
+      <div class="step-text">
+        <div class="step-title">Откройте кабинет владельца</div>
+        <div class="step-desc">Перейдите в раздел «Мои площадки» и найдите объект со статусом «Отклонена»</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-text">
+        <div class="step-title">Устраните замечания</div>
+        <div class="step-desc">Исправьте данные, обновите фото или добавьте недостающую информацию согласно причине выше</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-text">
+        <div class="step-title">Отправьте на повторную проверку</div>
+        <div class="step-desc">После внесения изменений — мы рассмотрим объект в ближайшее время</div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <p class="cta-text">Исправьте замечания прямо сейчас</p>
+      <a href="http://localhost:3000/owner" class="btn">Перейти в кабинет владельца</a>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p class="footer-copy">
+      © 2026 SportIsle. Все права защищены.<br>
+      Вы получили это письмо, так как являетесь владельцем площадки на платформе.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
